@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irrigation Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 Irrigation Management System</h1>
+            <p>Monitor and optimize your irrigation activities</p>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard">
+            <div class="card">
+                <div class="card-icon">💧</div>
+                <div class="card-content">
+                    <h3>Total Water Used</h3>
+                    <p class="metric" id="totalWater">0 L</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Total Irrigations</h3>
+                    <p class="metric" id="totalIrrigations">0</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⏱️</div>
+                <div class="card-content">
+                    <h3>Avg Duration</h3>
+                    <p class="metric" id="avgDuration">0 min</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Irrigation Form -->
+        <section class="form-section">
+            <h2>Add New Irrigation Entry</h2>
+            <form id="irrigationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cropType">Crop Type</label>
+                        <select id="cropType" required>
+                            <option value="">Select Crop</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="waterSource">Water Source</label>
+                        <select id="waterSource" required>
+                            <option value="">Select Source</option>
+                            <option value="Well">Well</option>
+                            <option value="Canal">Canal</option>
+                            <option value="River">River</option>
+                            <option value="Drip System">Drip System</option>
+                            <option value="Sprinkler">Sprinkler</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Irrigation Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration (minutes)</label>
+                        <input type="number" id="duration" min="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="waterVolume">Water Volume (liters)</label>
+                        <input type="number" id="waterVolume" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="remarks">Remarks</label>
+                        <input type="text" id="remarks" placeholder="Optional notes">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Irrigation Log</button>
+            </form>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="recommendations-section">
+            <h2>Irrigation Recommendations</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="recCropType">Crop Type</label>
+                    <select id="recCropType">
+                        <option value="">Select Crop</option>
+                        <option value="Rice">Rice</option>
+                        <option value="Maize">Maize</option>
+                        <option value="Wheat">Wheat</option>
+                        <option value="Cotton">Cotton</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="condition">Soil Condition</label>
+                    <select id="condition">
+                        <option value="">Select Condition</option>
+                        <option value="dry">Dry</option>
+                        <option value="moist">Moist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rainfall">Recent Rainfall (mm)</label>
+                    <input type="number" id="rainfall" placeholder="0" min="0">
+                </div>
+                <button type="button" class="btn-secondary" onclick="getRecommendations()">Get Recommendations</button>
+            </div>
+            <div id="recommendationResult" class="recommendation-card" style="display: none;">
+                <h3>Recommendation Details</h3>
+                <div id="recommendationContent"></div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <h2>Water Usage - Last 7 Days</h2>
+                <canvas id="chart7Days"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Water Usage - Last 4 Weeks</h2>
+                <canvas id="chart4Weeks"></canvas>
+            </div>
+        </section>
+
+        <!-- Irrigation Logs Table -->
+        <section class="logs-section">
+            <h2>Irrigation Logs</h2>
+            <div class="table-container">
+                <table id="logsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Crop Type</th>
+                            <th>Water Source</th>
+                            <th>Volume (L)</th>
+                            <th>Duration (min)</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsTableBody">
+                        <tr>
+                            <td colspan="7" class="no-data">No irrigation logs found. Add your first entry above.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
